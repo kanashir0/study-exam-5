@@ -1,0 +1,25 @@
+Assignment name : bigint
+Expected files  : bigint.cpp bigint.hpp
+--------------------------------------------------------------------------------
+
+- Create a class bigint that allows to represent an arbitrary large
+unsigned integer (a number that would not fit in any native type).
+
+- It must support at least:
+    * addition:    a + b, a += b, ++a, a++
+    * comparison:  >  <  >=  <=  ==  !=
+    * printing in base 10 with the << operator, with no leading zeros:
+          std::cout << b << std::endl;
+
+- It must also support the "digitshift" operators << and >> (and their
+compound versions <<= and >>=), which work like a bitshift but on the
+decimal digits, in base 10:
+        bigint(42)   << 3  == bigint(42000)      // multiply by 10^3
+        bigint(1337) >> 2  == bigint(13)         // divide by 10^2, truncating
+
+- The shift amount can be given either as an int or as a bigint.
+
+- The conversion from an unsigned int must be implicit, so that
+expressions like (b + 42) compile.
+
+You will find a main in this directory that must work with your class.
