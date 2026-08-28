@@ -63,3 +63,45 @@ bigint bigint::operator+(const bigint& other) const {
 	std::reverse(result.begin(), result.end());
 	return (bigint(result));
 }
+
+bigint& bigint::operator+=(const bigint& other) {
+	*this = *this + other;
+	return (*this);
+}
+
+bigint& bigint::operator++(void) {
+	*this += 1;
+	return (*this);
+}
+
+bigint bigint::operator++(int) {
+	bigint tmp(*this);
+	++(*this);
+	return (tmp);
+}
+
+bool bigint::operator==(const bigint& other) const {
+	return (_digits == other._digits);
+}
+
+bool bigint::operator<(const bigint& other) const {
+	if (_digits.size() != other._digits.size())
+		return (_digits.size() < other._digits.size());
+	return (_digits < other._digits);
+}
+
+bool bigint::operator!=(const bigint& other) const {
+	return (!(*this == other));
+}
+
+bool bigint::operator>(const bigint& other) const {
+	return (other < *this);
+}
+
+bool bigint::operator<=(const bigint& other) const {
+	return(!(other < *this));
+}
+
+bool bigint::operator>=(const bigint& other) const {
+	return (!(*this < other));
+}

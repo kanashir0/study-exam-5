@@ -1,0 +1,69 @@
+Assignment name  : life
+Expected files   : *.c *.h
+Allowed functions: atoi, read, putchar, malloc, calloc, realloc, free
+--------------------------------------------------------------------------------
+
+Write a program that takes three arguments:
+
+    ./life width height iterations
+
+- width and height are the dimensions of a board of cells.
+- iterations is the number of generations of Conway's Game of Life to run
+  before printing the board.
+
+The board starts empty (all cells dead). A "pen" starts at the top-left
+corner of the board (0, 0), in the "up" (not drawing) position.
+
+Your program reads commands from stdin until EOF. Each byte read is a
+command:
+
+    'w' : move the pen up
+    'a' : move the pen left
+    's' : move the pen down
+    'd' : move the pen right
+    'x' : toggle the pen between up and down (drawing / not drawing)
+    any other character : do nothing
+
+The pen never leaves the board: a move that would take it outside is simply
+ignored (the pen stays where it is).
+
+After every command read, if the pen is down, the cell under the pen becomes
+alive.
+
+Once stdin is exhausted, run `iterations` generations of the Game of Life,
+then print the resulting board:
+
+    '0'  (the digit zero) for a live cell
+    ' '  (a space)        for a dead cell
+    '\n' at the end of every line
+
+Cells outside the board are always considered dead.
+
+Rules of the Game of Life (births and deaths happen simultaneously):
+
+    - a live cell with 2 or 3 live neighbours stays alive, otherwise it dies
+    - a dead cell with exactly 3 live neighbours becomes alive
+    - neighbours are the 8 cells surrounding a cell
+
+If the number of arguments is wrong, or if width/height are not strictly
+positive, or iterations is negative, the program returns 1 and prints
+nothing.
+
+Examples:
+
+$> echo -n 'sdxddssaaww' | ./life 5 5 0 | cat -e
+     $
+ 000 $
+ 0 0 $
+ 000 $
+     $
+
+$> echo -n 'dxss' | ./life 3 3 0 | cat -e
+ 0 $
+ 0 $
+ 0 $
+
+$> echo -n 'dxss' | ./life 3 3 1 | cat -e
+   $
+000$
+   $

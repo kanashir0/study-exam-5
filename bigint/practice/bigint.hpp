@@ -24,6 +24,19 @@ class bigint {
 		bigint& operator=(const bigint& other);
 
 		const std::string& getDigits(void) const;
+
+		bigint operator+(const bigint& other) const;
+		bigint& operator+=(const bigint& other);
+
+		bigint& operator++(void);
+		bigint operator++(int);
+
+		bool operator==(const bigint& other) const;
+		bool operator!=(const bigint& other) const;
+		bool operator<(const bigint& other) const;
+		bool operator>(const bigint& other) const;
+		bool operator<=(const bigint& other) const;
+		bool operator>=(const bigint& other) const;
 };
 
 std::ostream& operator<<(std::ostream& out, const bigint& n);
