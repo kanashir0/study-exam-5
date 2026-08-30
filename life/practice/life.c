@@ -1,66 +1,47 @@
 #include "life.h"
 
-int **create_board(int h, int w)
+int     **create_board(int w, int h)
 {
-    int **b;
-    int i;
-
-    b = calloc(h, sizeof(int *));
-    i = 0;
-    while (i < h)
-    {
-        b[i] = calloc(w, sizeof(int));
-        i++;
-    }
-    return (b);
+    int **board = calloc(h, sizeof(int *));
+    for (int i = 0; i < h; i++)
+        board[i] = calloc(w, sizeof(int));
+    return (board);
 }
 
-void free_board(int **b, int h)
+void    free_board(int **b, int h)
 {
-    int i;
-
-    i = 0;
-    while (i < h)
+    for (int i = 0; i < h; i++)
     {
-        free(b[i]);
-        i++;
+        if (b[i])
+            free(b[i]);
     }
-    free(b);
+    if (b)
+        free(b);
 }
 
-void print_board(int **b, int h, int w)
+void    print_board(int **b, int w, int h)
 {
-    int y;
-    int x;
-
-    y = 0;
-    while (y < h)
+    for (int i = 0; i < h; i++)
     {
-        x = 0;
-        while (x < w)
+        for (int j = 0; j < w; j++)
         {
-            if (b[y][x])
-                putchar('0');
+            if (b[i][j])
+                putchar('O');
             else
                 putchar(' ');
-            x++;
         }
         putchar('\n');
-        y++;
     }
 }
 
-void read_input(int **b, int h, int w)
+void    read_input(int **b, int w, int h)
 {
-    int x;
-    int y;
-    int draw;
+    int x = 0;
+    int y = 0;
+    int draw = 0;
     char c;
 
-    x = 0;
-    y = 0;
-    draw = 0;
-    while(read(0, &c, 1) > 0)
+    while (read(0, &c, 1) > 0)
     {
         if (c == 'x')
             draw = !draw;
@@ -77,84 +58,68 @@ void read_input(int **b, int h, int w)
     }
 }
 
-int count_neighbors(int **b, int h, int w, int x, int y)
-{
-    int count;
-    int i;
-    int j;
-    
-    count = 0;
-    i = -1;
-    while (i <= 1)
-    {
-        j = -1;
-        while (j <= 1)
-        {
-            if ((i || j) 
-            && y + i >= 0 
-            && y + i < h
-            && x + j >= 0
-            && x + j < w
-            && b[y + i][x + j])
-                count++;
-            j++;
-        }
-        i++;
-    }
-    return (count);
-}
+// Any live cell with two or three live neighbours survives.
+// Any dead cell with three live neighbours becomes a live cell.
 
-int **update_board(int **b, int h, int w)
+int     **update_board(int **b, int w, int h)
 {
-    int **new;
-    int y;
-    int x;
-    int n;
+    int **new = create_board(w, h);
 
-    new = create_board(h, w);
-    y = 0;
-    while (y < h)
+    for (int i = 0; i < h; i++)
     {
-        x = 0;
-        while (x < w)
+        for (int j = 0; j < w; j++)
         {
-            n = count_neighbors(b, h, w, x, y);
-            if (b[y][x] && (n == 2 || n == 3))
-                new[y][x] = 1;
-            else if (!b[y][x] && n == 3)
-                new[y][x] = 1;
-            x++;
+            int count = count_neighbors(b, w, h, j, i);
+            if (b[i][j] && (count == 2 || count == 3))
+                new[i][j] = 1;
+            else if (!b[i][j] && (count == 3))
+                new[i][j] = 1;
         }
-        y++;
     }
     free_board(b, h);
     return (new);
 }
 
+int     count_neighbors(int **b, int w, int h, int x, int y)
+{
+    int count = 0;
+
+    for (int i = -1; i <= 1; i++)
+    {
+        for (int j = -1; j <= 1; j++)
+        {
+            if ((i || j) &&
+                (y + i >= 0) && (y + i < h) &&
+                (x + j >= 0) && (x + j < w) &&
+                b[y + i][x + j])
+                count++;
+        }
+    }
+    return (count);
+}
+
 int main(int ac, char **av)
 {
-    int **board;
-    int h;
-    int w;
-    int it;
-    int i;
-
     if (ac != 4)
         return (1);
-    w = atoi(av[1]);
-    h = atoi(av[2]);
-    it = atoi(av[3]);
-    if (w <= 0 || h <= 0 || it < 0)
+
+    int width = atoi(av[1]);
+    int height = atoi(av[2]);
+    int iterations = atoi(av[3]);
+
+    if (width <= 0 || height <= 0 || iterations < 0)
         return (1);
-    board = create_board(h, w);
-    read_input(board, h, w);
-    i = 0;
-    while (i < it)
-    {
-        board = update_board(board, h, w);
-        i++;
-    }
-    print_board(board, h, w);
-    free_board(board, h);
+
+    // create board
+    int **board = create_board(width, height);
+    // read input
+    read_input(board, width, height);
+    // update board for each iteration
+    for (int i = 0; i < iterations; i++)
+        board = update_board(board, width, height);
+    // print board
+    print_board(board, width, height);
+    // free board
+    free_board(board, height);
     return (0);
 }
