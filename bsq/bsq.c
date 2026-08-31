@@ -37,6 +37,7 @@ int is_printable(char c)
 
 t_map   *read_file(t_map *map, char *file)
 {
+    // Abrir o arquivo e coletar informações
     FILE *fp = file ? fopen(file, "r") : stdin;
     if (!fp)
         return (NULL);
@@ -48,6 +49,7 @@ t_map   *read_file(t_map *map, char *file)
         return (NULL);
     }
 
+    // Validação de caracteres iguais ou proibidos
     if (map->rows <= 0 ||
         map->empty == map->obstacle || map->empty == map->full || map->obstacle == map->full ||
         !is_printable(map->empty) || !is_printable(map->obstacle) || !is_printable(map->full))
@@ -57,6 +59,7 @@ t_map   *read_file(t_map *map, char *file)
         return (NULL);
     }
 
+    // Criar grid e popular linhas
     map->cols = 0;
     map->grid = calloc(map->rows, sizeof(char *));
     for (int i = 0; i < map->rows; i++)
@@ -64,6 +67,7 @@ t_map   *read_file(t_map *map, char *file)
         char    *line = NULL;
         size_t  len = 0;
         
+        // Leitura da linha e validações
         if (getline(&line, &len, fp) == -1)
         {
             if (file)
@@ -72,7 +76,7 @@ t_map   *read_file(t_map *map, char *file)
         }
 
         int line_len = ft_strlen(line);
-        if (line[line_len] == '\n')
+        if (line[line_len] == '\n') // Trocar \n por \0 para fechar as strings
             line[line_len] = '\0';
 
         if (i == 0)
@@ -85,9 +89,10 @@ t_map   *read_file(t_map *map, char *file)
             return (NULL);
         }
 
+        // Validação de somentes caracteres de entrada e atribuição da linha
         for (int j = 0; j < map->cols; j++)
         {
-            if (line[j] != map->empty && line[j] != map->obstacle) // não tem map->full?
+            if (line[j] != map->empty && line[j] != map->obstacle)
             {
                 free(line);
                 if (file)
@@ -98,6 +103,7 @@ t_map   *read_file(t_map *map, char *file)
         map->grid[i] = line;
     }
 
+    // Checkagem de linhas extras no final
     char *extra = NULL;
     size_t len = 0;
     if (getline(&extra, &len, fp) != -1)
