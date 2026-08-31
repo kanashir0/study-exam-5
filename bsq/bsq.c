@@ -184,8 +184,9 @@ int main(int ac, char **av)
     {
         for (int i = 1; i < ac; i++)
         {
-            process_input(map, av[1]);
-            fprintf(stdout, "\n");
+            if (i > 1)
+                fprintf(stdout, "\n");
+            process_input(map, av[i]);
         }
     }
     free(map);

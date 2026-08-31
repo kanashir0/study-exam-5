@@ -1,0 +1,459 @@
+<title>bsq em oito marcos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,600;1,6..72,400&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --ground:#F1F4F3; --surface:#FFFFFF; --surface-2:#E7ECEA;
+  --ink:#16211F; --muted:#5C6B67; --line:#D2DAD7;
+  --accent:#0B6E5F; --accent-soft:#DCEBE7;
+  --warn:#9E4E17; --warn-soft:#F6E7DA;
+  --code-bg:#152220; --code-ink:#DCE7E3; --code-dim:#7E938D;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1614; --surface:#18211F; --surface-2:#212B29;
+    --ink:#E3EAE7; --muted:#94A5A0; --line:#2E3A37;
+    --accent:#57C4AF; --accent-soft:#1B302C;
+    --warn:#E09A5B; --warn-soft:#2E2418;
+    --code-bg:#0A100F; --code-ink:#D6E3DF; --code-dim:#6B7F7A;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1614; --surface:#18211F; --surface-2:#212B29;
+  --ink:#E3EAE7; --muted:#94A5A0; --line:#2E3A37;
+  --accent:#57C4AF; --accent-soft:#1B302C;
+  --warn:#E09A5B; --warn-soft:#2E2418;
+  --code-bg:#0A100F; --code-ink:#D6E3DF; --code-dim:#6B7F7A;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Source Sans 3",system-ui,sans-serif; font-size:16.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:820px; margin:0 auto; padding:56px 24px 96px; display:flex; flex-direction:column; gap:52px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif; font-weight:600; text-wrap:balance; margin:0; line-height:1.2}
+h1{font-size:2.7rem; letter-spacing:-.015em}
+h2{font-size:1.55rem}
+h3{font-size:1.1rem}
+p{margin:0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.86em; background:var(--surface-2); padding:.12em .38em; border-radius:3px}
+pre{
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.8rem; line-height:1.6;
+  background:var(--code-bg); color:var(--code-ink); margin:0;
+  padding:16px 18px; border-radius:6px; overflow-x:auto;
+}
+pre code{background:none; padding:0; font-size:inherit}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted);
+}
+.lede{font-family:Newsreader,Georgia,serif; font-size:1.2rem; color:var(--muted); font-style:italic}
+header{display:flex; flex-direction:column; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:26px}
+section{display:flex; flex-direction:column; gap:20px}
+.stack{display:flex; flex-direction:column; gap:12px}
+
+/* marcos */
+.marco{
+  display:grid; grid-template-columns:52px 1fr; gap:0 20px;
+  background:var(--surface); border:1px solid var(--line); border-radius:8px;
+  padding:22px 24px;
+}
+.marco-n{
+  font-family:"JetBrains Mono",monospace; font-weight:700; font-size:1.5rem;
+  color:var(--accent); grid-row:1/3; line-height:1.1;
+}
+.marco-head{display:flex; flex-direction:column; gap:3px; margin-bottom:14px}
+.marco-body{display:flex; flex-direction:column; gap:14px; grid-column:2}
+.marco-title{font-family:Newsreader,Georgia,serif; font-size:1.28rem; font-weight:600}
+.min{font-family:"JetBrains Mono",monospace; font-size:.7rem; color:var(--muted); letter-spacing:.05em}
+.check{
+  border-left:3px solid var(--accent); background:var(--accent-soft);
+  padding:12px 16px; border-radius:0 5px 5px 0; display:flex; flex-direction:column; gap:8px;
+}
+.check .eyebrow{color:var(--accent)}
+.check pre{background:var(--code-bg)}
+.risk{font-size:.92rem; color:var(--muted)}
+.risk b{color:var(--warn); font-weight:600}
+
+/* leis */
+.leis{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
+.lei{display:grid; grid-template-columns:36px 1fr; gap:18px; padding:16px 0; border-bottom:1px solid var(--line); align-items:baseline}
+.lei-n{font-family:"JetBrains Mono",monospace; color:var(--warn); font-weight:700}
+
+table{width:100%; border-collapse:collapse; font-size:.92rem}
+.tw{overflow-x:auto}
+th{
+  text-align:left; font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); font-weight:400;
+  border-bottom:1px solid var(--ink); padding:0 14px 8px 0;
+}
+td{border-bottom:1px solid var(--line); padding:11px 14px 11px 0; vertical-align:top}
+td:first-child{font-weight:600; width:36%}
+.note{
+  background:var(--warn-soft); border-left:3px solid var(--warn);
+  padding:14px 18px; border-radius:0 5px 5px 0; display:flex; flex-direction:column; gap:8px; font-size:.95rem;
+}
+.note .eyebrow{color:var(--warn)}
+.fname{
+  font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--code-dim);
+  background:var(--code-bg); padding:8px 18px 0; border-radius:6px 6px 0 0; letter-spacing:.08em;
+}
+.fname + pre{border-radius:0 0 6px 6px}
+hr{border:0; border-top:1px solid var(--line); margin:0}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">42 · exam rank 05 · dificuldade 4/5</div>
+  <h1>bsq em oito marcos</h1>
+  <p class="lede">Oito paradas em que o programa compila e mostra alguma coisa. Nunca escreva mais do que um marco antes de rodar.</p>
+</header>
+
+<section>
+  <h2>Antes de tudo: dois erros no seu código atual</h2>
+  <div class="stack">
+    <div class="note">
+      <div class="eyebrow">corrigido em bsq.c</div>
+      <p><code>process_input(map, av[1])</code> dentro do loop de <code>main</code> — devia ser <code>av[i]</code>. Com dois argumentos o programa processava o primeiro mapa duas vezes. Passa despercebido porque a saída <em>parece</em> plausível: dois mapas, separador entre eles. Só o conteúdo é que estava errado.</p>
+      <p>Junto veio o separador: agora <code>if (i &gt; 1) fprintf(stdout, "\n");</code> <b>antes</b> do <code>process_input</code>, então um mapa só não ganha linha extra no fim.</p>
+    </div>
+    <div class="note">
+      <div class="eyebrow">a sua pergunta no comentário</div>
+      <p><code>line[j] != map-&gt;empty &amp;&amp; line[j] != map-&gt;obstacle</code> — <b>está certo assim.</b> O caractere <em>full</em> é só de saída. Se ele aparecer no arquivo de entrada, é um caractere não declarado para aquele mapa e o mapa é inválido. Aceitar <code>full</code> na leitura quebraria a regra do subject de que só existem "empty" e "obstacle" no mapa de entrada.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="eyebrow">o método</div>
+  <h2>Três leis para debugar sem ferramenta nenhuma</h2>
+  <div class="leis">
+    <div class="lei">
+      <div class="lei-n">I</div>
+      <div><b>Compile a cada marco, não a cada arquivo.</b> Se compilava no marco 4 e quebrou no 5, o bug está nas 20 linhas que você acabou de digitar. Isso substitui o debugger: você não procura o erro no programa inteiro, procura no último bloco. Todo o valor dos oito marcos abaixo está nisso.</div>
+    </div>
+    <div class="lei">
+      <div class="lei-n">II</div>
+      <div><b>Todo probe vai para <code>stderr</code>.</b> Dois motivos: o corretor compara o <code>stdout</code>, então um <code>fprintf(stderr, ...)</code> esquecido não reprova você; e o <code>stderr</code> é sem buffer, então a última linha que apareceu na tela é mesmo a última que executou — num segfault, o <code>stdout</code> perderia o buffer e mentiria para você sobre onde parou.</div>
+    </div>
+    <div class="lei">
+      <div class="lei-n">III</div>
+      <div><b>Todo bug do bsq mora de um lado da fronteira.</b> A fronteira é o <code>grid</code> montado. Chame <code>print_map</code> logo depois do <code>read_file</code>: se o eco sai idêntico ao arquivo, o parser está bom e o bug é do solver; se sai torto, nem olhe o solver. Cinco segundos para cortar o problema pela metade.</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="eyebrow">o roteiro</div>
+  <h2>Os oito marcos</h2>
+  <p>Cada marco tem: o que digitar, o comando que prova que funcionou, e o que costuma quebrar ali. Cerca de 40 minutos no total quando já está na memória.</p>
+
+  <div class="marco">
+    <div class="marco-n">0</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">O esqueleto que compila</div>
+        <div class="min">~2 min · bsq.h inteiro + stubs vazios</div>
+      </div>
+      <p>Digite o header completo — includes, <code>t_map</code>, os 8 protótipos em três grupos — e no <code>.c</code> deixe cada função como corpo vazio. <code>main</code> retorna 0.</p>
+      <div class="check">
+        <div class="eyebrow">checkpoint</div>
+        <pre><code>cc -Wall -Wextra -Werror bsq.c -o bsq</code></pre>
+        <p style="font-size:.9rem">Silêncio. Se o header está errado, você descobre agora e não daqui a 150 linhas.</p>
+      </div>
+      <p class="risk"><b>Quebra aqui:</b> faltou <code>&lt;stdlib.h&gt;</code> (calloc/free) ou <code>&lt;stdio.h&gt;</code> (FILE, getline). <code>getline</code> precisa de <code>_GNU_SOURCE</code> em alguns ambientes — se o compilador reclamar de declaração implícita, é isso.</p>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">1</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">Os quatro utils</div>
+        <div class="min">~3 min · print_map, free_map, ft_strlen, is_printable</div>
+      </div>
+      <p>São quatro funções curtas, sem interdependência, escritas de uma vez. Duas armadilhas moram aqui e as duas custam a prova inteira:</p>
+      <div class="fname">bsq.c — utils</div>
+      <pre><code>size_t  ft_strlen(char *s)
+{
+    size_t len = 0;
+    while (s[len] != '\0' &amp;&amp; s[len] != '\n')   // para no \n TAMBÉM
+        len++;
+    return (len);
+}
+
+void    free_map(t_map *map)
+{
+    for (int i = 0; i &lt; map-&gt;rows; i++)
+        if (map-&gt;grid &amp;&amp; map-&gt;grid[i])
+            free(map-&gt;grid[i]);
+    if (map-&gt;grid)
+    {
+        free(map-&gt;grid);
+        map-&gt;grid = NULL;                       // sem isso, double free no 2º mapa
+    }
+}</code></pre>
+      <p class="risk"><b>Quebra aqui:</b> um <code>ft_strlen</code> normal (só <code>'\0'</code>) faz <em>todo</em> mapa virar <code>map error</code>, porque a largura da linha 0 vem com o <code>\n</code> contado e nenhuma outra bate. É o bug nº 1 do bsq e ele não parece um bug de <code>ft_strlen</code>.</p>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">2</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">O cabeçalho</div>
+        <div class="min">~5 min · read_file bloco 1 e 2 + main mínimo</div>
+      </div>
+      <p>Só até as validações do cabeçalho. Os dois primeiros mini-blocos do seu <code>read_file</code>:</p>
+      <div class="fname">bsq.c — read_file, blocos 1–2</div>
+      <pre><code>// abertura: arquivo ou stdin no mesmo ponteiro
+FILE *fp = file ? fopen(file, "r") : stdin;
+if (!fp)
+    return (NULL);
+
+// cabeçalho: 4 campos ou nada feito
+if (fscanf(fp, "%d %c %c %c\n", &amp;map-&gt;rows, &amp;map-&gt;empty,
+           &amp;map-&gt;obstacle, &amp;map-&gt;full) != 4)
+    ...                                    // fclose se file, return NULL
+
+// 3 regras do subject sobre o cabeçalho
+if (map-&gt;rows &lt;= 0 ||
+    map-&gt;empty == map-&gt;obstacle || map-&gt;empty == map-&gt;full ||
+    map-&gt;obstacle == map-&gt;full ||
+    !is_printable(map-&gt;empty) || !is_printable(map-&gt;obstacle) ||
+    !is_printable(map-&gt;full))
+    ...                                    // fclose se file, return NULL</code></pre>
+      <p><code>fscanf</code> devolve <b>quantos campos casaram</b>: checar <code>!= 4</code> cobre de uma vez cabeçalho curto, cabeçalho sem número e arquivo vazio. É por isso que <code>fscanf</code> vale mais aqui do que parsear na mão.</p>
+      <p>O <code>if (file)</code> antes de todo <code>fclose</code> existe porque <code>fclose(stdin)</code> é comportamento indefinido — e num programa que processa vários mapas isso vira um bug que aparece só no mapa seguinte.</p>
+      <div class="check">
+        <div class="eyebrow">checkpoint — probe descartável</div>
+        <pre><code>fprintf(stderr, "[hdr] rows=%d e=%c o=%c f=%c\n",
+        map-&gt;rows, map-&gt;empty, map-&gt;obstacle, map-&gt;full);</code></pre>
+        <pre><code>./bsq maps/valid1.txt      # [hdr] rows=5 e=. o=o f=x
+./bsq maps/invalid3.txt    # nada — chars iguais
+./bsq maps/invalid6.txt    # nada — rows negativo</code></pre>
+      </div>
+      <p class="risk"><b>Quebra aqui:</b> esquecer o <code>!= 4</code>. Aí <code>rows</code> fica com lixo da pilha e o <code>calloc(map-&gt;rows, ...)</code> do marco seguinte estoura. O segfault vai aparecer três marcos depois do erro real.</p>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">3</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">O eco do mapa</div>
+        <div class="min">~8 min · o loop de getline + print_map · <b>primeiro marco visível</b></div>
+      </div>
+      <p>Agora o programa lê e devolve o mapa. Sem validar conteúdo ainda — só ler, cortar o <code>\n</code> e guardar.</p>
+      <div class="fname">bsq.c — read_file, bloco 3 (o loop)</div>
+      <pre><code>map-&gt;cols = 0;
+map-&gt;grid = calloc(map-&gt;rows, sizeof(char *));
+for (int i = 0; i &lt; map-&gt;rows; i++)
+{
+    char    *line = NULL;      // getline aloca sozinho quando line == NULL
+    size_t  len = 0;
+
+    if (getline(&amp;line, &amp;len, fp) == -1)
+        ...                    // free(line) — getline aloca MESMO retornando -1
+
+    int line_len = ft_strlen(line);
+    if (line[line_len] == '\n')
+        line[line_len] = '\0';
+
+    map-&gt;grid[i] = line;
+}</code></pre>
+      <p><code>calloc</code> em vez de <code>malloc</code> não é preferência: ele zera o vetor, então se a leitura falhar no meio, as posições ainda não preenchidas são <code>NULL</code> e o <code>free_map</code> pode rodar sem checar até onde você chegou.</p>
+      <div class="check">
+        <div class="eyebrow">checkpoint — o teste mais forte do parser</div>
+        <pre><code>diff &lt;(./bsq maps/valid1.txt) &lt;(tail -n +2 maps/valid1.txt)</code></pre>
+        <p style="font-size:.9rem">Vazio = o mapa entrou e saiu intacto. Se der diferença, rode <code>./bsq maps/valid1.txt | cat -e</code>: <code>$$</code> no fim de uma linha é <code>\n</code> duplicado (você não cortou o do <code>getline</code> e ainda imprimiu <code>"%s\n"</code>).</p>
+      </div>
+      <p class="risk"><b>Quebra aqui:</b> não guardar <code>line</code> e sim uma cópia; ou dar <code>free(line)</code> depois de <code>map-&gt;grid[i] = line</code> — o ponteiro é o mesmo, e você acabou de liberar o mapa.</p>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">4</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">As validações que faltam</div>
+        <div class="min">~5 min · três blocos dentro do loop + a sobra no fim</div>
+      </div>
+      <p>Três guardas dentro do loop e uma depois dele. Cada uma tem um arquivo de teste correspondente, então dá para escrever uma e testar uma.</p>
+      <div class="fname">bsq.c — read_file, blocos 4–6</div>
+      <pre><code>// larguras iguais                              invalid1.txt
+if (i == 0)
+    map-&gt;cols = line_len;
+else if (line_len != map-&gt;cols)
+    ...
+
+// só os chars declarados                       invalid2.txt / invalid4.txt
+for (int j = 0; j &lt; map-&gt;cols; j++)
+    if (line[j] != map-&gt;empty &amp;&amp; line[j] != map-&gt;obstacle)
+        ...
+
+// depois do loop: sobrou linha? mapa mentiu    invalid5.txt
+char *extra = NULL;
+size_t len = 0;
+if (getline(&amp;extra, &amp;len, fp) != -1)
+    ...
+free(extra);                                 // sempre — ele alocou de qualquer jeito</code></pre>
+      <div class="check">
+        <div class="eyebrow">checkpoint — os seis inválidos de uma vez</div>
+        <pre><code>for i in 1 2 3 4 5 6; do
+  printf "invalid$i: "; ./bsq maps/invalid$i.txt 2&gt;&amp;1 &gt;/dev/null
+done</code></pre>
+        <p style="font-size:.9rem">Seis linhas <code>map error</code>. O <code>2&gt;&amp;1 &gt;/dev/null</code> descarta o <code>stdout</code> e mostra só o <code>stderr</code> — <b>a ordem importa</b>, invertido ele descarta tudo.</p>
+      </div>
+      <p class="risk"><b>Quebra aqui:</b> o "linhas a menos" você ganha de graça (o <code>getline</code> devolve <code>-1</code> antes de completar <code>rows</code>), mas o "linhas a mais" só é pego pelo <code>getline</code> extra no fim. Sem ele, <code>invalid5.txt</code> passa silenciosamente.</p>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">5</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">A dp visível</div>
+        <div class="min">~8 min · min3 + solve_bsq, mas imprimindo em vez de pintar</div>
+      </div>
+      <p>Escreva <code>min3</code> e o preenchimento da <code>dp</code>. <b>Antes</b> de escrever a pintura, cole esta função descartável e olhe a matriz:</p>
+      <div class="fname">bsq.c — descartável, apagar no marco 6</div>
+      <pre><code>for (int r = 0; r &lt; map-&gt;rows; r++)
+{
+    for (int c = 0; c &lt; map-&gt;cols; c++)
+        fprintf(stderr, "%d", dp[r][c] % 10);   // %10 mantém 1 char por célula
+    fprintf(stderr, "\n");
+}</code></pre>
+      <p>O <code>% 10</code> é o que faz isso funcionar: cada célula ocupa exatamente uma coluna, então a matriz sai <b>alinhada com o mapa</b> e você compara os dois a olho.</p>
+      <div class="check">
+        <div class="eyebrow">checkpoint — ler a dp</div>
+        <pre><code>$ ./bsq maps/valid1.txt
+11111        .....
+12222        .....
+12012   ←→   ..o..
+12112        .....
+12222        .....</code></pre>
+        <p style="font-size:.9rem">Três coisas provam que está certo: a primeira linha e a primeira coluna são todas <code>1</code>; o obstáculo é <code>0</code>; e nenhum número cresce mais de 1 em relação ao vizinho de cima/esquerda. Se você vê um salto de 2, o <code>min3</code> está errado.</p>
+      </div>
+      <p class="risk"><b>Quebra aqui:</b> guardar o máximo com <code>&gt;=</code> em vez de <code>&gt;</code>. A dp fica <em>correta</em> e o quadrado sai no lugar errado no empate — o bug mais difícil de enxergar do projeto, porque a saída parece razoável. O <code>&gt;</code> estrito é o que dá "mais em cima, depois mais à esquerda" de graça: você varre em ordem de leitura, então o primeiro máximo encontrado já é o vencedor.</p>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">6</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">Pintar</div>
+        <div class="min">~3 min · apaga o dump da dp, escreve 4 linhas</div>
+      </div>
+      <div class="fname">bsq.c — solve_bsq, pintura</div>
+      <pre><code>for (int r = max_row - max + 1; r &lt;= max_row; r++)
+    for (int c = max_col - max + 1; c &lt;= max_col; c++)
+        map-&gt;grid[r][c] = map-&gt;full;</code></pre>
+      <p><code>dp[r][c]</code> guarda o lado do maior quadrado cujo <b>canto inferior direito</b> é <code>(r,c)</code>. Por isso a pintura anda para trás: de <code>max - lado + 1</code> até <code>max</code>. Quando <code>max == 0</code> (mapa todo obstáculo) o loop começa em 1 e termina em 0 — não roda, sem caso especial.</p>
+      <div class="check">
+        <div class="eyebrow">checkpoint — o gabarito do subject</div>
+        <pre><code>./bsq maps/example.txt   # o mapa 9 . o x do enunciado</code></pre>
+        <p style="font-size:.9rem">Este é o único teste com gabarito exato dado por escrito. Se ele bate caractere a caractere, o solver está pronto.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="marco-n">7</div>
+    <div class="marco-body">
+      <div class="marco-head">
+        <div class="marco-title">stdin, vários mapas, e o free</div>
+        <div class="min">~5 min · process_input + main</div>
+      </div>
+      <div class="fname">bsq.c — main</div>
+      <pre><code>if (ac &lt; 2)
+    process_input(map, NULL);              // NULL = stdin, decidido no read_file
+else
+    for (int i = 1; i &lt; ac; i++)
+    {
+        if (i &gt; 1)
+            fprintf(stdout, "\n");         // separador ENTRE mapas
+        process_input(map, av[i]);         // av[i], não av[1]
+    }</code></pre>
+      <div class="check">
+        <div class="eyebrow">checkpoint final</div>
+        <pre><code>./bsq &lt; maps/valid1.txt                    # sem argumento
+./bsq maps/valid1.txt maps/valid2.txt      # mapas DIFERENTES na saída
+valgrind -q --leak-check=full ./bsq maps/valid1.txt maps/invalid1.txt</code></pre>
+        <p style="font-size:.9rem">O valgrind mistura um mapa válido com um inválido de propósito: o caminho de erro é o que vaza. Silêncio = limpo.</p>
+      </div>
+      <p class="risk"><b>Quebra aqui:</b> o <code>av[1]</code>. Testar com <code>./bsq f f</code> (o mesmo arquivo duas vezes) não pega o bug — use dois arquivos diferentes.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="eyebrow">na prova</div>
+  <h2>Quatro coisas que substituem as ferramentas</h2>
+  <div class="stack">
+    <div>
+      <h3>Teste o sanitizer no primeiro minuto</h3>
+      <p>Antes de escrever qualquer coisa, rode <code>cc -fsanitize=address -g bsq.c -o bsq</code> num arquivo vazio. Se o ambiente aceitar, você tem stack trace de segfault e de vazamento sem <code>gdb</code> nem <code>valgrind</code> — vale mais do que os dois juntos para este projeto. Descubra isso no minuto 1, não no minuto 40.</p>
+    </div>
+    <div>
+      <h3>Probes numerados para bisseção</h3>
+      <p>Segfault sem saber onde? Três <code>fprintf(stderr, "[1]\n")</code>, <code>[2]</code>, <code>[3]</code> espalhados, roda, e o último número impresso diz o intervalo. Repete dentro do intervalo. Duas rodadas resolvem qualquer segfault do bsq. Funciona porque o <code>stderr</code> não tem buffer — com <code>printf</code> normal a saída morreria no crash e apontaria o lugar errado.</p>
+    </div>
+    <div>
+      <h3>Mapas na hora, sem sair do terminal</h3>
+      <pre><code>printf '3 . o x\n...\n.o.\n...\n' &gt; t.txt      # válido, 3x3
+printf '3 . o x\n...\n.o.\n' &gt; t.txt          # linhas a menos
+printf '3 . o x\n...\n.o.\n...\n...\n' &gt; t.txt # linhas a mais
+printf '2 . . x\n..\n..\n' &gt; t.txt            # chars iguais
+printf '2 . o x\n..\n...\n' &gt; t.txt           # larguras diferentes</code></pre>
+      <p style="font-size:.95rem; color:var(--muted)">Cinco casos de teste em cinco linhas, sem editor. <code>printf</code> interpreta <code>\n</code>; <code>echo</code> não, em todo shell.</p>
+    </div>
+    <div>
+      <h3><code>cat -e</code> é o seu inspetor de bytes</h3>
+      <p>Espaço à direita, <code>\n</code> faltando no fim do arquivo, linha em branco escondida — nada disso aparece no terminal, tudo aparece com <code>cat -e</code> (<code>$</code> marca fim de linha). Quando a saída "parece igual" mas o <code>diff</code> reclama, é sempre isto.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="eyebrow">consulta rápida</div>
+  <h2>Sintoma → causa</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th>O que você vê</th><th>O que é</th></tr></thead>
+    <tbody>
+      <tr><td>Todo mapa vira <code>map error</code></td><td><code>ft_strlen</code> não para no <code>\n</code>: a linha 0 conta um char a mais e nenhuma largura bate</td></tr>
+      <tr><td>Segfault logo no começo</td><td><code>fscanf</code> sem checar <code>!= 4</code> → <code>rows</code> com lixo → <code>calloc</code> absurdo</td></tr>
+      <tr><td>Segfault só no 2º mapa</td><td><code>free_map</code> não fez <code>map-&gt;grid = NULL</code> → double free</td></tr>
+      <tr><td>Linha em branco entre as linhas do mapa</td><td><code>\n</code> não cortado, somado ao <code>"%s\n"</code> do <code>print_map</code></td></tr>
+      <tr><td>Quadrado deslocado 1 casa</td><td>erro de índice em <code>max_row - max + 1</code> (é <code>+1</code>, não <code>-1</code>)</td></tr>
+      <tr><td>Quadrado no lugar errado só em alguns mapas</td><td><code>&gt;=</code> em vez de <code>&gt;</code> ao guardar o máximo — empate resolvido para o lado errado</td></tr>
+      <tr><td>Os dois mapas saem iguais</td><td><code>av[1]</code> no lugar de <code>av[i]</code></td></tr>
+      <tr><td><code>map error</code> aparece no meio do mapa com pipe</td><td>Não é bug: <code>stderr</code> sem buffer vs <code>stdout</code> em bloco. O corretor compara os fluxos separados.</td></tr>
+      <tr><td><code>map error</code> some quando redireciona o stdout</td><td>Você mandou para <code>stdout</code>. Tem que ser <code>fprintf(stderr, "map error\n")</code>.</td></tr>
+      <tr><td>Valgrind vaza só nos mapas inválidos</td><td>Faltou <code>free(line)</code> em algum <code>return NULL</code>, ou <code>free(extra)</code> no fim</td></tr>
+      <tr><td>Último mapa não sai</td><td><code>fclose(stdin)</code> — falta o <code>if (file)</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <h2>Se sobrar pouco tempo</h2>
+  <p>Treine o <code>read_file</code>. O <code>solve_bsq</code> são trinta linhas com uma fórmula única que, uma vez entendida, não se esquece — e o marco 5 mostra a dp na tela, então ele se autocorrige. O <code>read_file</code> são sete validações independentes, e esquecer <b>uma</b> já reprova num dos mapas de teste. Escreva-o três vezes do zero até os seis mini-blocos saírem na ordem sem pensar.</p>
+  <p class="lede" style="margin-top:8px">Lê e valida → dp = min3 + 1 → pinta de trás pra frente.</p>
+</section>
+
+</div>
