@@ -1,0 +1,32 @@
+#ifndef BSQ_H
+#define BSQ_H
+
+#include <fcntl.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+
+typedef struct s_map {
+	int		rows;
+	int		cols;
+	char	empty;
+	char	full;
+	char	obstacle;
+	char	**grid;
+} t_map;
+
+// utils
+int		is_printable(char c);
+void	print_map(t_map *map);
+void	free_map(t_map *map);
+size_t	ft_strlen(char *s);
+
+// input
+t_map	*read_file(t_map *map, char *file);
+void	process_input(t_map *map, char *file);
+
+// logic
+int		min3(int a, int b, int c);
+void	solve_bsq(t_map *map);
+
+#endif
